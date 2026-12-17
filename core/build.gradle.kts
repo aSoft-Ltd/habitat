@@ -1,27 +1,18 @@
 plugins {
+    alias(androidx.plugins.library.multi.platform)
     kotlin("multiplatform")
-    id("com.android.library")
     kotlin("plugin.serialization")
     id("tz.co.asoft.library")
 }
 
 description = "A kotlin multiplatform library to detect the current running platform"
 
-configureAndroid("src/androidMain") {
-    namespace = "tz.co.asoft.habitat"
-    defaultConfig {
-        minSdk = 25
-        compileSdkVersion(32)
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    lintOptions {
-        isAbortOnError = false
-    }
-}
-
 kotlin {
-    if (Targeting.ANDROID) androidTarget { library() }
+    if (Targeting.ANDROID) android {
+        namespace = "tz.co.asoft.habitat.core"
+        minSdk = 25
+        compileSdk { version = release(androidx.versions.compile.sdk.get().toInt()) }
+    }
     if (Targeting.JVM) jvm { library() }
     if (Targeting.JS) js(IR) { library() }
     if (Targeting.WASM) wasmJs { library() }
